@@ -1,4 +1,4 @@
-package com.botfight.game;
+package com.sparkfist.game;
 
 import android.app.Activity;
 import android.graphics.Color;

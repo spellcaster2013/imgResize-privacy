@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build botfight/index.html: src/game.html with the fonts embedded, so it works offline."""
+"""Build index.html: src/game.html with the fonts embedded, so it works offline."""
 import base64
 import pathlib
 

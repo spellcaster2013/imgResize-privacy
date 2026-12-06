@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#22262a">
-<title>Bot Fight</title>
+<title>Sparkfist</title>
 <style>
   /*FONTS*/
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; }
@@ -243,7 +243,7 @@
 
   <div class="overlay" id="menu">
     <div class="panel">
-      <h1>BOT <em>FIGHT</em></h1>
+      <h1>SPARK<em>FIST</em></h1>
       <div class="sub">CLEAR THE WAVES · KEEP YOUR CREW RUNNING</div>
       <div class="best" id="menuBest"></div>
       <div class="portrait">↻ TURN YOUR PHONE SIDEWAYS FOR THE BEST VIEW</div>
@@ -389,6 +389,7 @@ const Snd = {
 
 /* ================= settings / haptics ================= */
 const SET = { shake: true, haptics: true, lefty: false };
+// Storage keys keep the game's first name (botfight_*) so saved best scores and settings carry over.
 try { Object.assign(SET, JSON.parse(localStorage.getItem('botfight_settings')) || {}); } catch (e) {}
 function saveSettings() { try { localStorage.setItem('botfight_settings', JSON.stringify(SET)); } catch (e) {} }
 function buzz(pat) {
@@ -2336,7 +2337,7 @@ function frame(now) {
   try { step(dt); }
   catch (err) {
     // never let one bad frame freeze the game; log a few for debugging
-    if (frameErrors++ < 5 && window.console) console.warn('Bot Fight frame error', err);
+    if (frameErrors++ < 5 && window.console) console.warn('Sparkfist frame error', err);
   }
 }
 function step(dt) {

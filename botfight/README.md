@@ -1,9 +1,11 @@
-# Bot Fight
+# Sparkfist
+
+(First called Bot Fight. The folder keeps that name.)
 
 Top-down arena brawler. You and two AI crew bots (BOLT and ZIP) fight waves of enemy bots. Every 5th wave has a boss.
 
 - `index.html`: the whole game in one file, fonts included, so it works offline. Open it in any browser.
-- `BotFight.apk`: Android app (Android 5.0+). It runs the same `index.html` in a full-screen WebView, in landscape.
+- `Sparkfist.apk`: Android app (Android 5.0+), package `com.sparkfist.game`. It runs the same `index.html` in a full-screen WebView, in landscape.
 
 ## Controls
 | | Keyboard / mouse | Touch |
@@ -32,8 +34,10 @@ On Ubuntu/Debian:
     sudo apt-get install android-sdk-platform-23 aapt zipalign apksigner dalvik-exchange
     ./android/build_apk.sh
 
-It writes `BotFight.apk`. The first build creates `android/botfight.keystore`. That file is not in git, so keep a copy:
+It writes `Sparkfist.apk`. The first build creates `android/botfight.keystore`. That file is not in git, so keep a copy:
 Android installs an update over an existing install only if both were signed with the same key.
-Raise the version with `VERSION_CODE=2 VERSION_NAME=1.1 ./android/build_apk.sh`.
+Raise the version with `VERSION_CODE=5 VERSION_NAME=1.4 ./android/build_apk.sh`.
+The app id changed from `com.botfight.game` to `com.sparkfist.game` in version 1.3, so Android treats it as a new app:
+uninstall the old Bot Fight app by hand.
 
 Fonts: Titan One and Rubik (SIL Open Font License).

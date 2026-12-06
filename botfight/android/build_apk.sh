@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds BotFight.apk without Gradle, using Ubuntu's Android tool packages:
+# Builds Sparkfist.apk without Gradle, using Ubuntu's Android tool packages:
 #   sudo apt-get install android-sdk-platform-23 aapt zipalign apksigner dalvik-exchange
 # The keystore is created on first run (android/botfight.keystore, kept out of git).
 # Keep it: an update installs over the old app only if it is signed with the same key.
@@ -33,9 +33,9 @@ zipalign -p -f 4 build/unsigned.apk build/aligned.apk
 
 if [ ! -f "$KS" ]; then
   keytool -genkeypair -keystore "$KS" -storepass "$KS_PASS" -keypass "$KS_PASS" -alias botfight \
-    -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Bot Fight" >/dev/null 2>&1
+    -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Sparkfist" >/dev/null 2>&1
 fi
 apksigner sign --ks "$KS" --ks-pass "pass:$KS_PASS" --ks-key-alias botfight \
-  --min-sdk-version 21 --v4-signing-enabled false --out ../BotFight.apk build/aligned.apk
-apksigner verify --min-sdk-version 21 ../BotFight.apk
-echo "Built $(cd .. && pwd)/BotFight.apk ($(stat -c %s ../BotFight.apk) bytes)"
+  --min-sdk-version 21 --v4-signing-enabled false --out ../Sparkfist.apk build/aligned.apk
+apksigner verify --min-sdk-version 21 ../Sparkfist.apk
+echo "Built $(cd .. && pwd)/Sparkfist.apk ($(stat -c %s ../Sparkfist.apk) bytes)"
