@@ -14,6 +14,10 @@ Top-down arena brawler. You and two AI crew bots (BOLT and ZIP) fight waves of e
 | Zap (shockwave, charges as you land hits) | L / E | ZAP (glows when ready) |
 | Pause | P / Esc | II button; Android back button |
 
+After every odd wave you pick 1 of 3 upgrades (keys 1/2/3 or tap). From wave 6, bombers run at you and explode after a short fuse:
+knock them out first, or get out of the circle. At half health the boss enters a second phase.
+Settings (sound, screen shake, vibration, left-handed controls) are on the start and pause menus.
+
 Enemies flash a red `!` before they attack. Shooters show their aim line, and brutes show their charge lane.
 A brute that charges into a pillar or wall is stunned. Your punches knock enemy shots out of the air.
 A crew bot at 0 hearts goes down: stand next to it for about 2 seconds to repair it. Clearing a wave heals everyone by 1 heart.
