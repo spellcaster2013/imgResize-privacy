@@ -306,6 +306,13 @@
 'use strict';
 
 /* ================= setup ================= */
+const CP = CanvasRenderingContext2D.prototype;
+if (!CP.__bfSafe) {
+  CP.__bfSafe = true;
+  const arc0 = CP.arc, ell0 = CP.ellipse;
+  CP.arc = function (x, y, r, a0, a1, ccw) { return arc0.call(this, x, y, r > 0 ? r : 0, a0, a1, ccw); };
+  if (ell0) CP.ellipse = function (x, y, rx, ry, rot, a0, a1, ccw) { return ell0.call(this, x, y, rx > 0 ? rx : 0, ry > 0 ? ry : 0, rot, a0, a1, ccw); };
+}
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 const $ = id => document.getElementById(id);
@@ -2319,9 +2326,20 @@ function drawBossBar() {
 
 /* ================= loop ================= */
 let last = performance.now();
+let frameErrors = 0;
 function frame(now) {
-  let dt = Math.min(.033, (now - last) / 1000);
-  last = now;
+  requestAnimationFrame(frame);
+  // rAF timestamps can be slightly older than a performance.now() taken in an input handler
+  // (perk pick, resume), so clamp: a negative step would run every timer and effect backwards.
+  let dt = clamp((now - last) / 1000, 0, .033);
+  last = Math.max(last, now);
+  try { step(dt); }
+  catch (err) {
+    // never let one bad frame freeze the game; log a few for debugging
+    if (frameErrors++ < 5 && window.console) console.warn('Bot Fight frame error', err);
+  }
+}
+function step(dt) {
   if (state === 'play') {
     if (slowT > 0) { slowT -= dt; if (slowT <= 0 && !crew[0].dead) timeScale = 1; }
     if (hitstop > 0) { hitstop -= dt; }
@@ -2334,7 +2352,6 @@ function frame(now) {
   shakeAmt *= Math.exp(-dt * 12);
   animUpdate(state === 'paused' ? 0 : state === 'play' ? dt * timeScale : dt);
   render();
-  requestAnimationFrame(frame);
 }
 
 resetWorld();
